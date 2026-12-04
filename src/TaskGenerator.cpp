@@ -53,6 +53,11 @@ bool TaskGenerator::validateParameters(int variantCount, int tasksPerVariant) co
 
 std::vector<std::string> TaskGenerator::generateVariant(int count)
 {
+    if (count <= 0 || static_cast<std::size_t>(count) > tasks.size())
+    {
+        return {};
+    }
+    
     std::vector<std::string> result = tasks;
 
     std::random_device rd;
