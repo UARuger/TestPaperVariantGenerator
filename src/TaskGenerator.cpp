@@ -13,6 +13,7 @@ bool TaskGenerator::loadTasksFromFile(const std::string& filename)
     }
 
     tasks.clear();
+    taskUsage.clear();
 
     std::string line;
     while (std::getline(file, line))
@@ -20,6 +21,7 @@ bool TaskGenerator::loadTasksFromFile(const std::string& filename)
         if (!line.empty())
         {
             tasks.push_back(line);
+            taskUsage.push_back(0);
         }
     }
 
@@ -57,15 +59,28 @@ std::vector<std::string> TaskGenerator::generateVariant(int count)
     {
         return {};
     }
-    
-    std::vector<std::string> result = tasks;
+
+    std::vector<int> indexes;
+
+    for (int i = 0; i < tasks.size(); ++i)
+    {
+        indexes.push_back(i);
+    }
 
     std::random_device rd;
     std::mt19937 generator(rd());
     
-    std::shuffle(result.begin(), result.end(), generator);
+    std::shuffle(indexes.begin(), indexes.end(), generator);
 
-    result.resize(count);
+    std::stable_sort(indexes.begin(), indexes.end(), [this](int a, int b) { return taskUsage[a] < taskUsage[b]; });
+
+    std::vector<std::string> result;
+
+    for (int i = 0; i < count; ++i)
+    {
+        result.push_back(tasks[indexes[i]]);
+        taskUsage[indexes[i]]++;
+    }
 
     return result;
 }
