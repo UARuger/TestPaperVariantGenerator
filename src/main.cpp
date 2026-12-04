@@ -40,6 +40,11 @@ int main()
                 for (int i = 0; i < variantCount; ++i)
                 {
                     std::vector<std::string> variant = generator.generateVariant(tasksPerVariant);
+                    if (variant.empty())
+                    {
+                        std::cout << "Not enough tasks to generate a variant.\n";
+                        break;
+                    }
                     Interface::printVariant(variant, i + 1);
                 }
                 break;
